@@ -1,0 +1,25 @@
+# Virtual environments
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Secrets & local config
+.env
+
+# Database & runtime data
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# TLS certificates
+certs/
+
+# Testing & IDE
+.pytest_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/
