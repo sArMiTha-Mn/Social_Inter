@@ -1,10 +1,14 @@
 @echo off
 setlocal
-echo Removing IntraSocial auto-start task from Windows Task Scheduler...
-schtasks /Delete /TN "IntraSocialAutoStart" /F
-if errorlevel 1 (
-    echo Task "IntraSocialAutoStart" was not found or could not be removed.
-    exit /b 1
+set "STARTUP_SCRIPT=%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\IntraSocialAutoStart.bat"
+
+if exist "%STARTUP_SCRIPT%" (
+    del /f /q "%STARTUP_SCRIPT%"
+    echo Removed "%STARTUP_SCRIPT%".
+) else (
+    echo Auto-start script was not found in Startup folder.
 )
-echo Auto-start task removed.
+
+schtasks /Delete /TN "IntraSocialAutoStart" /F >nul 2>&1
+echo Auto-start disabled.
 endlocal
